@@ -31,6 +31,7 @@
       <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
       <li><a href="#education"    data-nav="education">Education</a></li>
       <li><a href="#contact"      data-nav="contact">Contact</a></li>
+      <li><a href="resume.pdf" download="Manoj_Kumar_R_Resume.pdf">Resume</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -47,6 +48,7 @@
       <li><a href="#certificates" class="mobile-link">Certificates</a></li>
       <li><a href="#education"    class="mobile-link">Education</a></li>
       <li><a href="#contact"      class="mobile-link">Contact</a></li>
+      <li><a href="resume.pdf" download="Manoj_Kumar_R_Resume.pdf" class="mobile-link">Resume</a></li>
     </ul>
   </div>
 
@@ -85,22 +87,22 @@
         <h2 class="section-title">About Me</h2>
       </div>
       <div class="about-grid">
-        <div class="about-avatar-wrap reveal-left">
-          <div class="about-avatar">MK</div>
-          <div class="about-stat-cards">
-            <div class="stat-card">
-              <strong>7.55</strong><span>CGPA</span>
-            </div>
-            <div class="stat-card">
-              <strong>3+</strong><span>Projects</span>
-            </div>
-            <div class="stat-card">
-              <strong>4+</strong><span>Certs</span>
+        <div class="about-text reveal-left">
+          <div class="about-mini-row">
+            <div class="about-avatar-sm">MK</div>
+            <div class="about-stat-cards about-stat-cards-sm">
+              <div class="stat-card">
+                <strong>7.6</strong><span>CGPA</span>
+              </div>
+              <div class="stat-card">
+                <strong>3+</strong><span>Projects</span>
+              </div>
+              <div class="stat-card">
+                <strong>4+</strong><span>Certs</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="about-text reveal-right">
-          <p>I am <strong>Manoj Kumar R</strong>, a passionate Computer Science Engineering graduate from Vinayaka Missions Kirupananda Variyar Engineering College, Salem with a CGPA of 7.55.</p>
+          <p>I am <strong>Manoj Kumar R</strong>, a passionate Computer Science Engineering graduate from Vinayaka Missions Kirupananda Variyar Engineering College, Salem with a CGPA of 7.6.</p>
           <p>Currently training as a <strong>Full Stack Java Developer</strong> at Besant Technologies, Marathahalli, Bengaluru, building expertise in Core Java, Spring Boot, Hibernate/JPA, MySQL, HTML, CSS, and JavaScript.</p>
           <p>I have built an AI-powered e-commerce platform (ShopAI India) using Spring Boot &amp; OpenAI GPT API, a Banking Management System with full transaction features, and completed an industry internship at HCL Technologies.</p>
           <p>My goal is to secure an entry-level Java/Full Stack Developer role and build impactful, scalable applications that make a real difference.</p>
@@ -111,6 +113,13 @@
             <div class="info-item"><i class="fa fa-phone"></i> +91 9500553744</div>
           </div>
           <a href="#contact" class="btn-primary mt-20">Let's Connect</a>
+        </div>
+        <div class="about-resume-wrap reveal-right">
+          <div class="resume-viewer-card">
+            <div class="resume-viewer-header"><i class="fa fa-file-pdf"></i> My Resume</div>
+            <iframe src="resume.pdf" title="Manoj Kumar R Resume" class="resume-frame"></iframe>
+            <a href="resume.pdf" download="Manoj_Kumar_R_Resume.pdf" class="btn-primary full-width"><i class="fa fa-download"></i> Download Resume</a>
+          </div>
         </div>
       </div>
     </div>
@@ -195,15 +204,21 @@
           <div class="project-tags">
             <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>OpenAI API</span><span>JWT</span>
           </div>
+          <div class="project-links">
+            <a href="https://github.com/manojkumarr12121-jpg/shopai-frontend" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+          </div>
         </div>
 
         <div class="project-card reveal-up" data-delay="1">
           <div class="project-number">02</div>
           <div class="project-icon"><i class="fa fa-university"></i></div>
           <h3>Banking Management System</h3>
-          <p>Java-based banking application with full transaction capabilities — user registration, login authentication, balance enquiry, deposit, withdrawal, and money transfer features.</p>
+          <p>Java-based Banking Management web application (Servlets + JSP + JDBC + MySQL, deployed on Apache Tomcat 10) featuring user registration, login, balance check, deposit, withdrawal, fund transfer, and transaction history tracking.</p>
           <div class="project-tags">
-            <span>Java</span><span>JDBC</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+            <span>Java</span><span>Servlets</span><span>JSP</span><span>JDBC</span><span>MySQL</span><span>Tomcat</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/manojkumarr12121-jpg/BankingManagementSystem" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
           </div>
         </div>
 
@@ -215,8 +230,13 @@
           <div class="project-tags">
             <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span>
           </div>
+          <div class="project-links">
+          </div>
         </div>
 
+      </div>
+      <div class="projects-more">
+        <a href="https://github.com/manojkumarr12121-jpg" target="_blank" rel="noopener" class="btn-outline"><i class="fab fa-github"></i> View More on GitHub</a>
       </div>
     </div>
   </section>
@@ -316,7 +336,7 @@
             <div class="edu-badge">B.E.</div>
             <h3>Computer Science Engineering</h3>
             <p class="edu-institution">Vinayaka Missions Kirupananda Variyar Engineering College, Salem</p>
-            <div class="edu-grade"><i class="fa fa-star"></i> CGPA: 7.55</div>
+            <div class="edu-grade"><i class="fa fa-star"></i> CGPA: 7.6</div>
           </div>
         </div>
 
