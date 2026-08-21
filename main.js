@@ -75,3 +75,70 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 
 sections.forEach(section => sectionObserver.observe(section));
+// ── PROJECT DETAILS MODAL ──
+const modalOverlay = document.getElementById('modalOverlay');
+const projectCards = document.querySelectorAll('[data-modal]');
+let activeModal = null;
+
+function openModal(modal) {
+  if (!modal) return;
+  activeModal = modal;
+  modal.classList.add('active');
+  modalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  if (activeModal) activeModal.classList.remove('active');
+  modalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+  activeModal = null;
+}
+
+projectCards.forEach(card => {
+  const modal = document.getElementById(card.dataset.modal);
+
+  card.addEventListener('click', () => openModal(modal));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openModal(modal);
+    }
+  });
+
+  const detailsBtn = card.querySelector('.project-details-btn');
+  if (detailsBtn) {
+    detailsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(modal);
+    });
+  }
+
+  const closeBtn = modal?.querySelector('.modal-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => closeModal());
+});
+
+modalOverlay.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ── CONTACT FORM (mailto — no fake "sent" confirmation) ──
+const contactForm = document.getElementById('contactForm');
+const formNote = document.getElementById('formNote');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailto = `mailto:manojkumar.r12121@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+    formNote.textContent = 'Opening your email app — press send there to deliver your message.';
+  });
+}
