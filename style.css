@@ -1,6 +1,64 @@
 /* ============================================================
    DESIGN TOKENS
    ============================================================ */
+
+/* ================================
+   PERFORMANCE OPTIMIZATION
+================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Prevent layout shift */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Smooth rendering */
+img {
+  content-visibility: auto;
+}
+
+/* Prevent animation/reflow problems */
+section {
+  contain: layout paint;
+}
+
+/* Better text rendering */
+h1,
+h2,
+h3,
+p {
+  text-wrap: balance;
+}
+
+/* Accessibility */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
 :root {
   --bg:            #0B0D12;
   --bg-alt:        #10131A;
