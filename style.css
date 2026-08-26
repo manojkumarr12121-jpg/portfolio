@@ -1109,3 +1109,189 @@ footer { border-top: 1px solid var(--border); padding: 40px 0 28px; }
   .resume-actions .btn { width: 100%; justify-content: center; }
   .project-modal { padding: 28px 22px 26px; }
 }
+/* ============================================================
+   PORTFOLIO POLISH — 2026 REFINEMENT
+   ============================================================ */
+
+html { scroll-padding-top: 86px; }
+section, header.hero { scroll-margin-top: 80px; }
+
+/* Hero availability badge */
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(227, 167, 62, 0.22);
+  border-radius: 999px;
+  background: rgba(227, 167, 62, 0.06);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6FBE8F;
+  box-shadow: 0 0 0 4px rgba(111, 190, 143, 0.10);
+  flex: 0 0 auto;
+}
+
+.hero-name { text-shadow: 0 10px 45px rgba(0, 0, 0, 0.25); }
+.hero-role { font-size: 16px; }
+.hero-tagline { line-height: 1.75; }
+
+.hero-proof {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  width: min(520px, 100%);
+  margin: 34px auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(21, 25, 34, 0.58);
+  overflow: hidden;
+}
+.hero-proof div {
+  flex: 1;
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.hero-proof div + div { border-left: 1px solid var(--border); }
+.hero-proof strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text-primary);
+}
+.hero-proof span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+/* Cleaner sections */
+.section-title { max-width: 760px; }
+.section-subtitle { margin-top: 4px; }
+
+/* Skills: five-column desktop layout */
+.skills-columns-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 0;
+}
+.skills-columns-5 .skill-group {
+  min-height: 100%;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.skills-columns-5 .skill-group:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.skills-columns-5 .tech-list li { min-height: 38px; }
+
+/* Project cards */
+.project-card-v2 {
+  cursor: default;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.project-card-v2:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.20);
+}
+.project-card-v2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.project-preview { position: relative; min-height: 156px; }
+.project-featured-label {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #14100A;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.project-card-v2 .project-actions { margin-top: auto; }
+.project-card-v2 .btn-primary { white-space: nowrap; }
+.project-card-v2 .btn-ghost { white-space: nowrap; }
+
+/* More readable project text */
+.project-card-v2 .project-card-body > p:not(.project-subtitle) {
+  min-height: 92px;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.project-tags span {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Contact improvements */
+.contact-item { min-height: 76px; }
+.contact-form { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12); }
+.form-row input::placeholder,
+.form-row textarea::placeholder { color: var(--text-tertiary); }
+
+/* Footer navigation */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  margin-right: 26px;
+}
+.footer-nav a {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  transition: color 0.2s var(--ease);
+}
+.footer-nav a:hover { color: var(--accent); }
+
+/* Better mobile tap targets */
+@media (max-width: 1050px) {
+  .skills-columns-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .hero-status { max-width: 100%; text-align: left; }
+  .skills-columns-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-card-v2 .project-card-body > p:not(.project-subtitle) { min-height: 0; }
+  .footer-nav { margin: 0; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .hero-status { font-size: 10.5px; }
+  .hero-proof { margin-top: 28px; }
+  .hero-proof div { padding: 11px 8px; }
+  .hero-proof strong { font-size: 16px; }
+  .hero-proof span { font-size: 9px; }
+  .skills-columns-5 { grid-template-columns: 1fr; }
+  .project-preview { min-height: 145px; }
+  .project-featured-label { top: 9px; right: 9px; }
+  .footer-nav { gap: 12px; }
+}
+
+/* Reduced motion: remove the extra hover movement as well. */
+.reduce-motion .project-card-v2:hover,
+.reduce-motion .skills-columns-5 .skill-group:hover,
+.reduce-motion .btn:hover { transform: none; }

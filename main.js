@@ -80,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─────────────────────────────────────────────
 
   function closeMobileMenu() {
+
     if (hamburger) {
       hamburger.classList.remove('active');
       hamburger.setAttribute('aria-expanded', 'false');
@@ -95,24 +96,40 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hamburger && mobileMenu) {
 
     hamburger.addEventListener('click', () => {
-      const isActive = !hamburger.classList.contains('active');
 
-      hamburger.classList.toggle('active', isActive);
-      mobileMenu.classList.toggle('active', isActive);
+      const isActive =
+        !hamburger.classList.contains('active');
+
+      hamburger.classList.toggle(
+        'active',
+        isActive
+      );
+
+      mobileMenu.classList.toggle(
+        'active',
+        isActive
+      );
 
       hamburger.setAttribute(
         'aria-expanded',
         String(isActive)
       );
 
-      document.body.style.overflow = isActive
-        ? 'hidden'
-        : '';
+      document.body.style.overflow =
+        isActive ? 'hidden' : '';
+
     });
 
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
+
+    document
+      .querySelectorAll('.mobile-link')
+      .forEach(link => {
+        link.addEventListener(
+          'click',
+          closeMobileMenu
+        );
+      });
+
   }
 
 
@@ -121,12 +138,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─────────────────────────────────────────────
 
   if (backToTop) {
+
     backToTop.addEventListener('click', () => {
+
       window.scrollTo({
         top: 0,
         behavior: 'smooth'
       });
+
     });
+
   }
 
 
@@ -134,30 +155,40 @@ document.addEventListener('DOMContentLoaded', () => {
   // SCROLL REVEAL
   // ─────────────────────────────────────────────
 
-  const revealEls = document.querySelectorAll('.reveal-up');
+  const revealEls =
+    document.querySelectorAll('.reveal-up');
 
-  if ('IntersectionObserver' in window && revealEls.length) {
+  if (
+    'IntersectionObserver' in window &&
+    revealEls.length
+  ) {
 
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const revealObserver =
+      new IntersectionObserver(
+        (entries, observer) => {
 
-        entries.forEach(entry => {
+          entries.forEach(entry => {
 
-          if (entry.isIntersecting) {
+            if (!entry.isIntersecting) return;
 
-            entry.target.classList.add('visible');
+            entry.target.classList.add(
+              'visible'
+            );
 
-            observer.unobserve(entry.target);
-          }
+            observer.unobserve(
+              entry.target
+            );
 
-        });
+          });
 
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      }
-    );
+        },
+        {
+          threshold: 0.1,
+          rootMargin:
+            '0px 0px -50px 0px'
+        }
+      );
+
 
     revealEls.forEach(element => {
       revealObserver.observe(element);
@@ -177,13 +208,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // ACTIVE NAV LINK ON SCROLL
   // ─────────────────────────────────────────────
 
-  const sections = document.querySelectorAll(
-    'main section, header.hero'
-  );
+  const sections =
+    document.querySelectorAll(
+      'main section, header.hero'
+    );
 
-  const navLinks = document.querySelectorAll(
-    '.nav-links a'
-  );
+  const navLinks =
+    document.querySelectorAll(
+      '.nav-links a'
+    );
+
 
   if (
     'IntersectionObserver' in window &&
@@ -191,41 +225,49 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.length
   ) {
 
-    const sectionObserver = new IntersectionObserver(
-      entries => {
+    const sectionObserver =
+      new IntersectionObserver(
+        entries => {
 
-        entries.forEach(entry => {
+          entries.forEach(entry => {
 
-          if (!entry.isIntersecting) return;
+            if (!entry.isIntersecting)
+              return;
 
-          const id = entry.target.getAttribute('id');
+            const id =
+              entry.target.getAttribute('id');
 
-          if (!id) return;
+            if (!id) return;
 
-          navLinks.forEach(link => {
 
-            const isActive =
-              link.getAttribute('href') === `#${id}`;
+            navLinks.forEach(link => {
 
-            link.classList.toggle(
-              'active-link',
-              isActive
-            );
+              const isActive =
+                link.getAttribute('href') ===
+                `#${id}`;
+
+              link.classList.toggle(
+                'active-link',
+                isActive
+              );
+
+            });
 
           });
 
-        });
+        },
+        {
+          threshold: 0,
+          rootMargin:
+            '-35% 0px -55% 0px'
+        }
+      );
 
-      },
-      {
-        threshold: 0,
-        rootMargin: '-35% 0px -55% 0px'
-      }
-    );
 
     sections.forEach(section => {
       sectionObserver.observe(section);
     });
+
   }
 
 
@@ -236,29 +278,49 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeModal = null;
   let previousFocusedElement = null;
 
+
   function openModal(modal) {
 
-    if (!modal || !modalOverlay) return;
+    if (!modal || !modalOverlay)
+      return;
 
     activeModal = modal;
-    previousFocusedElement = document.activeElement;
+
+    previousFocusedElement =
+      document.activeElement;
+
 
     modal.classList.add('active');
-    modalOverlay.classList.add('active');
 
-    document.body.style.overflow = 'hidden';
+    modalOverlay.classList.add(
+      'active'
+    );
+
+    document.body.style.overflow =
+      'hidden';
+
 
     // Accessibility
-    modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute(
+      'aria-hidden',
+      'false'
+    );
+
 
     const closeButton =
-      modal.querySelector('.modal-close');
+      modal.querySelector(
+        '.modal-close'
+      );
+
 
     if (closeButton) {
+
       setTimeout(() => {
         closeButton.focus();
       }, 50);
+
     }
+
   }
 
 
@@ -266,81 +328,117 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (activeModal) {
 
-      activeModal.classList.remove('active');
+      activeModal.classList.remove(
+        'active'
+      );
+
       activeModal.setAttribute(
         'aria-hidden',
         'true'
       );
+
     }
 
+
     if (modalOverlay) {
-      modalOverlay.classList.remove('active');
+
+      modalOverlay.classList.remove(
+        'active'
+      );
+
     }
+
 
     document.body.style.overflow = '';
 
+
     if (
       previousFocusedElement &&
-      typeof previousFocusedElement.focus === 'function'
+      typeof previousFocusedElement.focus ===
+        'function'
     ) {
+
       previousFocusedElement.focus();
+
     }
+
 
     activeModal = null;
     previousFocusedElement = null;
+
   }
 
 
   projectCards.forEach(card => {
 
-    const modalId = card.dataset.modal;
+    const modalId =
+      card.dataset.modal;
 
     if (!modalId) return;
 
+
     const modal =
-      document.getElementById(modalId);
+      document.getElementById(
+        modalId
+      );
 
     if (!modal) return;
 
 
     // Initial accessibility state
-    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute(
+      'aria-hidden',
+      'true'
+    );
 
 
     // Card click
-    card.addEventListener('click', event => {
+    card.addEventListener(
+      'click',
+      event => {
 
-      // Don't open modal when clicking links/buttons
-      if (
-        event.target.closest('a') ||
-        event.target.closest('button')
-      ) {
-        return;
+        // Don't open modal when
+        // clicking links/buttons
+        if (
+          event.target.closest('a') ||
+          event.target.closest('button')
+        ) {
+          return;
+        }
+
+
+        openModal(modal);
+
       }
-
-      openModal(modal);
-    });
+    );
 
 
     // Keyboard support
-    card.addEventListener('keydown', event => {
+    card.addEventListener(
+      'keydown',
+      event => {
 
-      if (
-        event.key === 'Enter' ||
-        event.key === ' '
-      ) {
+        if (
+          event.key === 'Enter' ||
+          event.key === ' '
+        ) {
 
-        event.preventDefault();
+          event.preventDefault();
 
-        openModal(modal);
+          openModal(modal);
+
+        }
+
       }
-
-    });
+    );
 
 
     // Details button
     const detailsBtn =
-      card.querySelector('.project-details-btn');
+      card.querySelector(
+        '.project-details-btn'
+      );
+
 
     if (detailsBtn) {
 
@@ -349,17 +447,23 @@ document.addEventListener('DOMContentLoaded', () => {
         event => {
 
           event.preventDefault();
+
           event.stopPropagation();
 
           openModal(modal);
+
         }
       );
+
     }
 
 
     // Close button
     const closeBtn =
-      modal.querySelector('.modal-close');
+      modal.querySelector(
+        '.modal-close'
+      );
+
 
     if (closeBtn) {
 
@@ -370,36 +474,54 @@ document.addEventListener('DOMContentLoaded', () => {
           event.preventDefault();
 
           closeModal();
+
         }
       );
+
     }
 
   });
 
 
-  // Close when clicking outside modal
+  // ─────────────────────────────────────────────
+  // CLOSE MODAL WHEN CLICKING OUTSIDE
+  // ─────────────────────────────────────────────
+
   if (modalOverlay) {
 
     modalOverlay.addEventListener(
       'click',
       event => {
 
-        if (event.target === modalOverlay) {
+        if (
+          event.target === modalOverlay
+        ) {
+
           closeModal();
+
         }
 
       }
     );
+
   }
 
 
-  // Escape key
+  // ─────────────────────────────────────────────
+  // ESCAPE KEY
+  // ─────────────────────────────────────────────
+
   document.addEventListener(
     'keydown',
     event => {
 
-      if (event.key === 'Escape' && activeModal) {
+      if (
+        event.key === 'Escape' &&
+        activeModal
+      ) {
+
         closeModal();
+
       }
 
     }
@@ -418,40 +540,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
         event.preventDefault();
 
+
         const nameInput =
-          document.getElementById('cf-name');
+          document.getElementById(
+            'cf-name'
+          );
 
         const emailInput =
-          document.getElementById('cf-email');
+          document.getElementById(
+            'cf-email'
+          );
 
         const subjectInput =
-          document.getElementById('cf-subject');
+          document.getElementById(
+            'cf-subject'
+          );
 
         const messageInput =
-          document.getElementById('cf-message');
+          document.getElementById(
+            'cf-message'
+          );
 
 
         const name =
-          nameInput ? nameInput.value.trim() : '';
+          nameInput
+            ? nameInput.value.trim()
+            : '';
 
         const email =
-          emailInput ? emailInput.value.trim() : '';
+          emailInput
+            ? emailInput.value.trim()
+            : '';
 
         const subject =
-          subjectInput ? subjectInput.value.trim() : '';
+          subjectInput
+            ? subjectInput.value.trim()
+            : '';
 
         const message =
-          messageInput ? messageInput.value.trim() : '';
+          messageInput
+            ? messageInput.value.trim()
+            : '';
 
 
-        if (!name || !email || !subject || !message) {
+        if (
+          !name ||
+          !email ||
+          !subject ||
+          !message
+        ) {
 
           if (formNote) {
+
             formNote.textContent =
               'Please fill in all fields before sending.';
+
           }
 
           return;
+
         }
 
 
@@ -463,21 +610,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const mailto =
           'mailto:manojkumar.r12121@gmail.com' +
-          `?subject=${encodeURIComponent(subject)}` +
-          `&body=${encodeURIComponent(body)}`;
+          `?subject=${encodeURIComponent(
+            subject
+          )}` +
+          `&body=${encodeURIComponent(
+            body
+          )}`;
 
 
         if (formNote) {
+
           formNote.textContent =
             'Opening your email app — press send there to deliver your message.';
+
         }
 
 
         // Open email client
-        window.location.href = mailto;
+        window.location.href =
+          mailto;
 
       }
     );
+
   }
 
 
@@ -486,7 +641,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─────────────────────────────────────────────
 
   document
-    .querySelectorAll('a[target="_blank"]')
+    .querySelectorAll(
+      'a[target="_blank"]'
+    )
     .forEach(link => {
 
       link.setAttribute(
@@ -513,8 +670,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'reduce-motion'
     );
 
+
     revealEls.forEach(element => {
-      element.classList.add('visible');
+      element.classList.add(
+        'visible'
+      );
     });
 
   }
@@ -530,13 +690,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       img.decoding = 'async';
 
+
       // First image gets priority.
       // Other images are lazy-loaded.
+
       if (index === 0) {
 
         img.fetchPriority = 'high';
 
-      } else if (!img.hasAttribute('loading')) {
+      } else if (
+        !img.hasAttribute('loading')
+      ) {
 
         img.loading = 'lazy';
 
