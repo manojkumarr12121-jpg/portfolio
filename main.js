@@ -26,19 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // LOADER
   // ─────────────────────────────────────────────
 
-  window.addEventListener('load', () => {
-    if (!loader) return;
-
-    setTimeout(() => {
+  // Do not wait for every external font/icon resource before hiding the loader.
+  // The main page can become interactive immediately.
+  if (loader) {
+    requestAnimationFrame(() => {
       loader.classList.add('hidden');
-
-      // Remove from accessibility tree after animation
-      setTimeout(() => {
-        loader.setAttribute('hidden', '');
-      }, 500);
-
-    }, 300);
-  });
+      loader.setAttribute('hidden', '');
+    });
+  }
 
 
   // ─────────────────────────────────────────────
@@ -679,33 +674,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
-  // ─────────────────────────────────────────────
-  // IMAGE OPTIMIZATION
-  // ─────────────────────────────────────────────
-
-  document
-    .querySelectorAll('img')
-    .forEach((img, index) => {
-
-      img.decoding = 'async';
-
-
-      // First image gets priority.
-      // Other images are lazy-loaded.
-
-      if (index === 0) {
-
-        img.fetchPriority = 'high';
-
-      } else if (
-        !img.hasAttribute('loading')
-      ) {
-
-        img.loading = 'lazy';
-
-      }
-
-    });
 
 });
